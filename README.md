@@ -8,7 +8,7 @@
   <a href="https://github.com/Ayushsingh0002?tab=repositories"><img src="https://img.shields.io/badge/Explore_Repositories-182C46?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Explore repositories" /></a>
   <a href="https://github.com/Ayushsingh0002?tab=overview"><img src="https://img.shields.io/badge/GitHub_Profile-147D79?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub profile" /></a>
   <br />
-  <a href="https://visitcount.itsvg.in"><img src="https://visitcount.itsvg.in/api?id=Ayushsingh0002&amp;icon=0&amp;color=0" alt="Profile views" /></a>
+  <a href="https://github.com/Ayushsingh0002"><img src="https://komarev.com/ghpvc/?username=Ayushsingh0002&amp;label=PROFILE%20VIEWS&amp;color=147d79&amp;style=for-the-badge" alt="Profile views counter" /></a>
 </div>
 
 ## 01 / About me
@@ -54,35 +54,22 @@
 
 <img src="assets/transition.svg" width="100%" alt="" />
 
-## 03 / GitHub analytics
+## 03 / Bug arcade
 
 <div align="center">
-  <img width="48%" src="https://github-readme-stats.vercel.app/api?username=Ayushsingh0002&amp;show_icons=true&amp;hide_border=true&amp;bg_color=091425&amp;title_color=48E3D5&amp;text_color=B7C8DF&amp;icon_color=818CF8&amp;include_all_commits=false&amp;count_private=false&amp;border_radius=16" alt="GitHub statistics" />
-  <img width="48%" src="assets/streak.svg" alt="GitHub contribution streak" />
-  <br />
-  <img width="66%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ayushsingh0002&amp;layout=compact&amp;hide_border=true&amp;bg_color=091425&amp;title_color=48E3D5&amp;text_color=B7C8DF&amp;border_radius=16" alt="Most used repository languages" />
-  <br /><br />
-  <img width="100%" src="assets/activity.svg" alt="GitHub contribution activity over the last 30 days" />
+  <img src="assets/contribution-bug.svg" width="100%" alt="Bug arcade — animated ladybug eating GitHub contribution tiles" />
 </div>
 
 <img src="assets/transition.svg" width="100%" alt="" />
 
-## 04 / Contribution arcade
-
-<div align="center">
-  <img src="assets/contribution-bug.svg" width="100%" alt="Animated ladybug eating contributions from my GitHub calendar" />
-</div>
-
-<img src="assets/transition.svg" width="100%" alt="" />
-
-## 05 / Explore my work
+## 04 / Explore my work
 
 <div align="center">
   <a href="https://github.com/Ayushsingh0002?tab=repositories"><img src="https://img.shields.io/badge/VIEW_ALL_PROJECTS-147D79?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="View all repositories" /></a>
 </div>
 
 <details>
-<summary><b>06 / A little developer inspiration</b></summary>
+<summary><b>05 / A little developer inspiration</b></summary>
 <br />
 <div align="center">
   <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&amp;theme=radical" alt="Random developer quote" />

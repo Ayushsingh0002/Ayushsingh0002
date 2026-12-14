@@ -1,4 +1,4 @@
-"""Render repository-owned SVGs from GitHub contribution data; stdlib only."""
+"""Render a repository-owned bug arcade SVG from GitHub contribution data; stdlib only."""
 import datetime as dt
 import json, os, re, sys
 from pathlib import Path
@@ -65,39 +65,7 @@ def svg(w,h,title,body):
 def bug_shape():
     return '<g><path d="M-5 -4l-6 -5M5 -4l6 -5M-7 0l-6 0M7 0l6 0M-5 5l-6 5M5 5l6 5" stroke="#A5B4FC" stroke-width="1.5" stroke-linecap="round"/><ellipse rx="7.5" ry="9" fill="#FB7185" stroke="#FECACA"/><path d="M0 -7V8" stroke="#481A38" stroke-width="1.5"/><circle cy="-8" r="4" fill="#818CF8"/><circle cx="-3" cy="-2" r="1.5" fill="#481A38"/><circle cx="3" cy="2" r="1.5" fill="#481A38"/><circle cx="-3" cy="5" r="1.2" fill="#481A38"/></g>'
 
-def streak(days):
-    run=best=0
-    for _,n,_ in days:
-        run=run+1 if n else 0; best=max(best,run)
-    recent=days[:-1] if days[-1][1]==0 and days[-1][0]>=dt.datetime.now(dt.timezone.utc).date() else days
-    current=0
-    for _,n,_ in reversed(recent):
-        if not n: break
-        current+=1
-    total=sum(n for _,n,_ in days)
-    body=text(20,29,'CONTRIBUTION STREAK',13,ACCENT,'bold')+text(460,29,'PAST YEAR',11,MUTED,anchor='end')
-    body+='<circle cx="240" cy="93" r="42" fill="#122D3D" stroke="#48E3D5" stroke-width="3"/><path d="M160 51V136M320 51V136" stroke="#304765"/>'
-    for x,value,label in [(80,total,'Total contributions'),(240,current,'Current streak'),(400,best,'Longest streak')]:
-        body+=text(x,100,value,30,FG,'bold','middle')+text(x,155,label,13,ACCENT if x==240 else MUTED,anchor='middle')
-    body+=text(240,182,f'{days[0][0]} — {days[-1][0]}  •  streaks in days',11,MUTED,anchor='middle')
-    return svg(480,196,'GitHub contribution streak',body)
-
-def activity(days):
-    ds=days[-30:]; w=1000; left=66; right=965; top=58; bottom=225
-    maxn=max(n for _,n,_ in ds); step=max(1,(maxn+3)//4); ceil=step*4
-    body=text(28,33,'CONTRIBUTION ACTIVITY',16,ACCENT,'bold')+text(968,33,'LAST 30 DAYS',12,MUTED,anchor='end')
-    pts=[]
-    for i in range(5):
-        y=bottom-(bottom-top)*i/4; body+=f'<path d="M{left} {y}H{right}" stroke="#304765" stroke-dasharray="3 6"/>'+text(left-12,y+4,i*step,12,MUTED,anchor='end')
-    for i,(d,n,l) in enumerate(ds):
-        x=left+(right-left)*i/(len(ds)-1); y=bottom-(bottom-top)*n/ceil; pts.append((x,y))
-        if i%7==0 or i==len(ds)-1: body+=text(x,251,d.strftime('%b %d'),12,MUTED,anchor='middle')
-    coords=' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)
-    body+=f'<polygon points="{left},{bottom} {coords} {right},{bottom}" fill="#48E3D5" opacity=".13"/><polyline points="{coords}" stroke="#48E3D5" stroke-width="2.5" fill="none" stroke-linejoin="round"/>'
-    for (x,y),(d,n,_) in zip(pts,ds): body+=f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" fill="#818CF8"><title>{d}: {n} contributions</title></circle>'
-    return svg(w,270,'Daily GitHub contributions over the last 30 days',body)
-
-def arcade(days):
+def arcade(days, demo=False):
     offset=(days[0][0].weekday()+1)%7; cells={}; last_week=(offset+len(days)-1)//7
     for i,item in enumerate(days): cells[divmod(i+offset,7)]=item
     # Travel up and down each week, consuming filled cells as the bug reaches them.
@@ -105,7 +73,8 @@ def arcade(days):
     startx=65; starty=95; spacing=17
     pos=lambda c,r:(startx+c*spacing,starty+r*spacing)
     dur=36; denom=len(order)+2
-    body=text(27,32,'CONTRIBUTION ARCADE  /  BUG HUNTER',18,ACCENT,'bold')+text(970,32,'LIVE CALENDAR SNAPSHOT',12,MUTED,anchor='end')+text(27,57,f'{sum(n for _,n,_ in days)} contributions  •  {sum(n>0 for _,n,_ in days)} active days  •  {days[0][0]} to {days[-1][0]}',13,MUTED)
+    body=text(27,32,'BUG ARCADE  /  LEVEL 01',19,ACCENT,'bold')+text(970,32,'DEMO • SAMPLE TILES' if demo else 'AUTO-PLAY • GITHUB CALENDAR',12,MUTED,anchor='end')+text(27,57,'Collect every glowing tile  /  endless replay',13,MUTED)
+    body+='<rect x="57" y="86" width="918" height="121" rx="8" fill="none" stroke="#304765" stroke-dasharray="3 5"/>'
     for r,label in [(1,'Mon'),(3,'Wed'),(5,'Fri')]: body+=text(52,starty+r*spacing+4,label,10,MUTED,anchor='end')
     month_seen=set()
     for c,r in order:
@@ -121,21 +90,23 @@ def arcade(days):
     positions=[pos(*key) for key in order]; positions=[positions[0]]+positions+[positions[-1],positions[-1]]
     vals=';'.join(f'{x} {y}' for x,y in positions)
     body+=f'<g transform="translate({positions[0][0]} {positions[0][1]})"><animateTransform attributeName="transform" type="translate" values="{vals}" dur="{dur}s" repeatCount="indefinite"/>{bug_shape()}</g>'
-    body+=text(28,243,'Bug eats the lit contribution tiles, then the calendar resets.',12,MUTED)
+    body+=text(28,243,'DEMO — real calendar appears after the first successful workflow.' if demo else 'GAME LOOP  /  Eat • Reset • Repeat',12,MUTED)
+    body+='<rect x="675" y="233" width="150" height="8" rx="4" fill="#304765"/><rect x="675" y="233" width="0" height="8" rx="4" fill="#48E3D5"><animate attributeName="width" from="0" to="150" dur="36s" repeatCount="indefinite"/></rect>'
     for i,col in enumerate(COLORS): body+=f'<rect x="{852+i*17}" y="231" width="13" height="13" rx="3" fill="{col}"/>'
     return svg(1000,260,'Animated ladybug consuming contribution calendar cells',body)
 
 def pending():
-    for name,w,h,title in [('streak',480,196,'CONTRIBUTION STREAK'),('activity',1000,270,'CONTRIBUTION ACTIVITY'),('contribution-bug',1000,260,'CONTRIBUTION ARCADE / BUG HUNTER')]:
-        body=text(24,33,title,16,ACCENT,'bold')+text(w/2,h/2,'Awaiting first GitHub Actions refresh',20,FG,'bold','middle')+text(w/2,h/2+25,'Actions → Refresh contribution graphics → Run workflow',12,MUTED,anchor='middle')
-        if name=='contribution-bug':
-            body+=f'<g transform="translate(100 {h-40})"><animateTransform attributeName="transform" type="translate" values="100 {h-40};900 {h-40};100 {h-40}" dur="8s" repeatCount="indefinite"/>{bug_shape()}</g>'
-        (ASSETS/f'{name}.svg').write_text(svg(w,h,title,body))
+    # A visibly labeled, fictional preview. Never claim these are the user's contributions.
+    start=dt.date(2025,1,5)
+    days=[]
+    for i in range(365):
+        level=(i*17+i//7*11)%5 if (i*13+i//7)%9<5 else 0
+        days.append((start+dt.timedelta(days=i),level,level))
+    (ASSETS/'contribution-bug.svg').write_text(arcade(days,demo=True),encoding='utf-8')
 
 if __name__=='__main__':
     if '--placeholder' in sys.argv: pending()
     else:
         days=fetch()
-        outputs={'streak':streak(days),'activity':activity(days),'contribution-bug':arcade(days)}
-        for name,data in outputs.items(): (ASSETS/f'{name}.svg').write_text(data)
+        (ASSETS/'contribution-bug.svg').write_text(arcade(days),encoding='utf-8')
         print(f'Rendered {len(days)} days of GitHub contributions.')

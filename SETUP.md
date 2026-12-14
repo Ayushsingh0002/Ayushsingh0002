@@ -1,16 +1,21 @@
-# Update the profile
+# Install profile V3
 
-Copy README.md, assets/, scripts/, and .github/ into the root of your existing Ayushsingh0002 profile repository. The .github directory is essential and may be hidden. Do not delete the repository's .git directory.
+Copy README.md, assets/, scripts/ and .github/ into your existing profile repository (including the hidden .github folder). This version removes the separate GitHub statistics, streak, top languages and activity chart. It preserves your existing banner, About Me, skills and transitions.
 
-From PowerShell in the existing clone:
+From the existing repository in PowerShell:
 
 ```powershell
-git pull --ff-only origin main
-git add README.md assets/ scripts/ .github/workflows/contributions.yml SETUP.md
-git commit -m "Upgrade profile design and contribution arcade"
+git pull --rebase origin main
+git add README.md assets/ scripts/ .github/ SETUP.md
+git rm --ignore-unmatch assets/streak.svg assets/activity.svg
+git commit -m "Simplify profile and add bug arcade"
 git push origin main
 ```
 
-Open the repository on GitHub, choose Actions, select Refresh contribution graphics, and choose Run workflow on main if the push did not trigger it. Enable Actions if prompted. If a push permission error occurs, check Settings > Actions > General > Workflow permissions and repository branch rules. The workflow requests contents: write and uses the built-in GitHub token, no extra secret required for public data. It refreshes daily, and preserves existing graphics if GitHub cannot supply a complete calendar.
+Then open Actions > Refresh bug arcade > Run workflow > main > Run workflow. If needed enable Actions in the repository settings. The workflow needs permission to write repository contents. It updates daily and uses the workflow token for GitHub GraphQL, with a public contribution calendar fallback. No personal access token is included or required for the fallback. If fetching fails, the existing preview/image remains intact; check the workflow log.
 
-The initial local images are placeholders, not invented statistics. Once the workflow succeeds, they are replaced with a real 12-month calendar, current and longest streak in the displayed period, 30-day activity, and an animated ladybug that consumes contribution cells. Counts reflect what GitHub makes available to the workflow; private activity may differ from your signed-in profile. GitHub may cache images. Other icons and general GitHub statistics still use external services.
+The included animation is a labeled sample preview, replaced by your actual contribution data after a successful run. The bug animation is automatic, not keyboard-controlled, and does not alter real contributions. GitHub profile READMEs do not run arbitrary JavaScript.
+
+The new profile views badge uses Komarev (https://github.com/antonkomarev/github-profile-views-counter). It measures badge requests/views, not unique visitors; earlier counts from another service may not transfer. Rendering depends on the external service and GitHub's image cache.
+
+GitHub's built-in contribution calendar is managed by GitHub; this update removes only the extra charts in your README.
