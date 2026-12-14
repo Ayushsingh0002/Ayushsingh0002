@@ -54,7 +54,15 @@
 
 <img src="assets/transition.svg" width="100%" alt="" />
 
-## 03 / Bug arcade
+## 03 / Most used languages
+
+<div align="center">
+  <img src="assets/languages.svg" width="100%" alt="Most used languages across public repositories, by code bytes" />
+</div>
+
+<img src="assets/transition.svg" width="100%" alt="" />
+
+## 04 / Bug arcade
 
 <div align="center">
   <img src="assets/contribution-bug.svg" width="100%" alt="Bug arcade — animated ladybug eating GitHub contribution tiles" />
@@ -62,14 +70,14 @@
 
 <img src="assets/transition.svg" width="100%" alt="" />
 
-## 04 / Explore my work
+## 05 / Explore my work
 
 <div align="center">
   <a href="https://github.com/Ayushsingh0002?tab=repositories"><img src="https://img.shields.io/badge/VIEW_ALL_PROJECTS-147D79?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="View all repositories" /></a>
 </div>
 
 <details>
-<summary><b>05 / A little developer inspiration</b></summary>
+<summary><b>06 / A little developer inspiration</b></summary>
 <br />
 <div align="center">
   <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&amp;theme=radical" alt="Random developer quote" />

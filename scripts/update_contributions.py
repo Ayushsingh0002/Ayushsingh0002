@@ -68,30 +68,52 @@ def bug_shape():
 def arcade(days, demo=False):
     offset=(days[0][0].weekday()+1)%7; cells={}; last_week=(offset+len(days)-1)//7
     for i,item in enumerate(days): cells[divmod(i+offset,7)]=item
-    # Travel up and down each week, consuming filled cells as the bug reaches them.
-    order=[(c,r) for c in range(last_week+1) for r in (range(7) if c%2==0 else range(6,-1,-1)) if (c,r) in cells]
+    # Alternate five-column vertical and horizontal sweeps. Every move is
+    # between adjacent grid squares, including turns and empty edge squares.
+    order=[]
+    top=True
+    for block,start in enumerate(range(0,last_week+1,5)):
+        cols=list(range(start,min(start+5,last_week+1)))
+        rows=list(range(7)) if top else list(range(6,-1,-1))
+        if block%2==0:
+            order.extend((c,r) for j,c in enumerate(cols) for r in (rows if j%2==0 else rows[::-1]))
+        else:
+            order.extend((c,r) for j,r in enumerate(rows) for c in (cols if j%2==0 else cols[::-1]))
+        top=order[-1][1]==0
+    assert len(set(order))==len(order)
+    assert all(abs(a[0]-b[0])+abs(a[1]-b[1])==1 for a,b in zip(order,order[1:]))
     startx=65; starty=95; spacing=17
     pos=lambda c,r:(startx+c*spacing,starty+r*spacing)
-    dur=36; denom=len(order)+2
-    body=text(27,32,'BUG ARCADE  /  LEVEL 01',19,ACCENT,'bold')+text(970,32,'DEMO • SAMPLE TILES' if demo else 'AUTO-PLAY • GITHUB CALENDAR',12,MUTED,anchor='end')+text(27,57,'Collect every glowing tile  /  endless replay',13,MUTED)
+    dur=64; denom=len(order)+2
+    body=text(27,32,'BUG ARCADE  /  LEVEL 01',19,ACCENT,'bold')+text(970,32,'DEMO • SAMPLE TILES' if demo else 'AUTO-PLAY • GITHUB CALENDAR',12,MUTED,anchor='end')+text(27,57,'Move up, down, left and right  /  collect every glowing tile',13,MUTED)
     body+='<rect x="57" y="86" width="918" height="121" rx="8" fill="none" stroke="#304765" stroke-dasharray="3 5"/>'
     for r,label in [(1,'Mon'),(3,'Wed'),(5,'Fri')]: body+=text(52,starty+r*spacing+4,label,10,MUTED,anchor='end')
     month_seen=set()
     for c,r in order:
+        if (c,r) not in cells: continue
         date,n,level=cells[c,r]; x,y=pos(c,r); k=(date.year,date.month)
         if k not in month_seen and date.day<=7:
             month_seen.add(k); body+=text(x,79,date.strftime('%b'),10,MUTED,anchor='middle')
         body+=f'<rect x="{x-6.5}" y="{y-6.5}" width="13" height="13" rx="3" fill="{COLORS[0]}"/>'
     for i,(c,r) in enumerate(order):
+        if (c,r) not in cells: continue
         d,n,l=cells[c,r]; x,y=pos(c,r)
         if n:
             at=(i+1)/denom; pre=max(0,at-.0001)
             body+=f'<rect x="{x-6.5}" y="{y-6.5}" width="13" height="13" rx="3" fill="{COLORS[max(1,l)]}"><title>{d}: {n} contributions</title><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{pre:.6f};{at:.6f};1" dur="{dur}s" repeatCount="indefinite"/></rect>'
     positions=[pos(*key) for key in order]; positions=[positions[0]]+positions+[positions[-1],positions[-1]]
     vals=';'.join(f'{x} {y}' for x,y in positions)
-    body+=f'<g transform="translate({positions[0][0]} {positions[0][1]})"><animateTransform attributeName="transform" type="translate" values="{vals}" dur="{dur}s" repeatCount="indefinite"/>{bug_shape()}</g>'
+    import math
+    angles=[]
+    for a,b in zip(positions,positions[1:]):
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        angles.append(str(round(math.degrees(math.atan2(dx,-dy)))) if dx or dy else (angles[-1] if angles else '180'))
+    if len(angles)>1: angles[0]=angles[1]
+    angles.append(angles[-1])
+    rotations=';'.join(angles)
+    body+=f'<g transform="translate({positions[0][0]} {positions[0][1]})"><animateTransform attributeName="transform" type="translate" values="{vals}" dur="{dur}s" repeatCount="indefinite"/><g transform="rotate({angles[0]})"><animateTransform attributeName="transform" type="rotate" calcMode="discrete" values="{rotations}" dur="{dur}s" repeatCount="indefinite"/>{bug_shape()}</g></g>' 
     body+=text(28,243,'DEMO — real calendar appears after the first successful workflow.' if demo else 'GAME LOOP  /  Eat • Reset • Repeat',12,MUTED)
-    body+='<rect x="675" y="233" width="150" height="8" rx="4" fill="#304765"/><rect x="675" y="233" width="0" height="8" rx="4" fill="#48E3D5"><animate attributeName="width" from="0" to="150" dur="36s" repeatCount="indefinite"/></rect>'
+    body+='<rect x="675" y="233" width="150" height="8" rx="4" fill="#304765"/><rect x="675" y="233" width="0" height="8" rx="4" fill="#48E3D5"><animate attributeName="width" from="0" to="150" dur="64s" repeatCount="indefinite"/></rect>'
     for i,col in enumerate(COLORS): body+=f'<rect x="{852+i*17}" y="231" width="13" height="13" rx="3" fill="{col}"/>'
     return svg(1000,260,'Animated ladybug consuming contribution calendar cells',body)
 

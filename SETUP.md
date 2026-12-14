@@ -1,21 +1,18 @@
-# Install profile V3
+# Install profile V4
 
-Copy README.md, assets/, scripts/ and .github/ into your existing profile repository (including the hidden .github folder). This version removes the separate GitHub statistics, streak, top languages and activity chart. It preserves your existing banner, About Me, skills and transitions.
+First finish any existing rebase and ensure `git status` is clean. In the existing local profile repository, run `git pull --rebase origin main` BEFORE copying the new files. If a rebase is already in progress, resolve it first; do not start another pull.
 
-From the existing repository in PowerShell:
+Copy README.md, SETUP.md, assets/, scripts/ and .github/ from this ZIP into the existing repository, replacing matching files. Then run:
 
 ```powershell
+git add README.md SETUP.md assets/ scripts/ .github/
+git commit -m "Add most used languages and four-direction bug arcade"
 git pull --rebase origin main
-git add README.md assets/ scripts/ .github/ SETUP.md
-git rm --ignore-unmatch assets/streak.svg assets/activity.svg
-git commit -m "Simplify profile and add bug arcade"
 git push origin main
 ```
 
-Then open Actions > Refresh bug arcade > Run workflow > main > Run workflow. If needed enable Actions in the repository settings. The workflow needs permission to write repository contents. It updates daily and uses the workflow token for GitHub GraphQL, with a public contribution calendar fallback. No personal access token is included or required for the fallback. If fetching fails, the existing preview/image remains intact; check the workflow log.
+If a rebase conflict occurs, stop and check `git status`; do not force push. GitHub Actions may have generated new SVGs meanwhile.
 
-The included animation is a labeled sample preview, replaced by your actual contribution data after a successful run. The bug animation is automatic, not keyboard-controlled, and does not alter real contributions. GitHub profile READMEs do not run arbitrary JavaScript.
+Open Actions > Refresh bug arcade > Run workflow > main > Run workflow. The workflow also triggers automatically when its script or configuration changes and refreshes daily. It needs repository contents write permission. Both graphics are stored inside your repository; no external image-hosting service is needed for them. No personal API token is included. The supplied bug image is a labeled demo; the language card displays a pending message until actual data arrives. A failed data request preserves the previous graphic. The language card measures code bytes in your public non-fork repositories (excluding the profile repository), not coding time or skill level. The animated bug travels vertically and horizontally, turns at adjacent squares, and automatically replays. It does not modify real contributions and is not keyboard controlled.
 
-The new profile views badge uses Komarev (https://github.com/antonkomarev/github-profile-views-counter). It measures badge requests/views, not unique visitors; earlier counts from another service may not transfer. Rendering depends on the external service and GitHub's image cache.
-
-GitHub's built-in contribution calendar is managed by GitHub; this update removes only the extra charts in your README.
+The existing third-party profile view badge and skill icons are unchanged. GitHub's built-in contribution calendar is not controlled by this README.
