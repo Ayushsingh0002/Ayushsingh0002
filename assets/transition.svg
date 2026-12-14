@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="42" viewBox="0 0 1000 42" role="img" aria-label="Animated signal divider">
+  <defs><linearGradient id="line"><stop stop-color="#48E3D5" stop-opacity="0"/><stop offset=".5" stop-color="#48E3D5"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/></linearGradient></defs>
+  <path d="M28 21H450L463 12H478L490 30H510L522 12H537L550 21H972" fill="none" stroke="#6684A9" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M28 21H450L463 12H478L490 30H510L522 12H537L550 21H972" fill="none" stroke="#48E3D5" stroke-width="2" stroke-dasharray="75 1000" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="1075" to="0" dur="5s" repeatCount="indefinite"/></path>
+  <circle cx="500" cy="21" r="3" fill="#818CF8"><animate attributeName="r" values="3;6;3" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.5;1" dur="2.5s" repeatCount="indefinite"/></circle>
+</svg>
