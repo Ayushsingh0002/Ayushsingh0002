@@ -4,11 +4,11 @@
 <a href="https://github.com/pulls?q=is%3Apr+author%3AAyushsingh0002+is%3Apublic">Pull requests</a>
 </p>
 
-<img src="profile.svg" width="100%" alt="Ayush Singh — Python Developer · AI and Data Science. Featured projects and open source journey." />
+<img src="profile.svg?v=2" width="100%" alt="Ayush Singh — Python Developer · AI and Data Science. SecureScan AI, Multi Research Agent, WealthVision Pro and open source contributions." />
 
 <p align="center">
+<strong>SecureScan AI</strong> (Private project) ·
 <a href="https://github.com/Ayushsingh0002/Multi_Research_Agent">Multi Research Agent</a> ·
-<a href="https://github.com/Ayushsingh0002/Resume-Analyzer">Resume Analyzer</a> ·
 <a href="https://github.com/Ayushsingh0002/WealthVision-Pro">WealthVision Pro</a>
 </p>
 
