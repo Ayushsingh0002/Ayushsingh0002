@@ -12,6 +12,13 @@
 <a href="https://github.com/Ayushsingh0002/WealthVision-Pro">WealthVision Pro</a>
 </p>
 
+## Open source
+
+[![open PRs](https://img.shields.io/github/issues-search?query=is%3Apr%20is%3Apublic%20author%3AAyushsingh0002%20-user%3AAyushsingh0002%20is%3Aopen&label=open%20PRs&style=for-the-badge&logo=github&labelColor=162B23&color=238636)](https://github.com/search?q=is%3Apr%20is%3Apublic%20author%3AAyushsingh0002%20-user%3AAyushsingh0002%20is%3Aopen&type=pullrequests)
+[![merged PRs](https://img.shields.io/github/issues-search?query=is%3Apr%20is%3Apublic%20author%3AAyushsingh0002%20-user%3AAyushsingh0002%20is%3Amerged&label=merged%20PRs&style=for-the-badge&logo=github&labelColor=271D3C&color=8957E5)](https://github.com/search?q=is%3Apr%20is%3Apublic%20author%3AAyushsingh0002%20-user%3AAyushsingh0002%20is%3Amerged&type=pullrequests)
+
+Public contributions to repositories outside my account.
+
 ### Selected contributions
 
 | Merged pull request | Change |
@@ -19,8 +26,6 @@
 | [storyreel #39](https://github.com/z00mggwp/storyreel/pull/39) | Explain how to install missing YouTube upload dependencies |
 | [stigmer #4192](https://github.com/stigmer/stigmer/pull/4192) | Make the CLI port test independent of `lsof` |
 | [runthere #191](https://github.com/ApoorvSaxena0109/runthere/pull/191) | Add `--json` to `runthere tokens` |
-
-🟢 [Open pull requests](https://github.com/pulls?q=is%3Apr+author%3AAyushsingh0002+is%3Apublic+is%3Aopen) &nbsp; | &nbsp; 🟣 [Merged pull requests](https://github.com/pulls?q=is%3Apr+author%3AAyushsingh0002+is%3Apublic+is%3Amerged)
 
 ## Tech stack
 
