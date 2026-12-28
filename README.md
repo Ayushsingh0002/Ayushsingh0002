@@ -1,22 +1,24 @@
-<img src="sunset.jpg" width="100%" alt="Ayush Singh — Python Developer · AI &amp; Data Science" />
-
 <p align="center">
 <a href="https://ayush-portfolio-eight-weld.vercel.app/">Portfolio</a> ·
 <a href="https://github.com/Ayushsingh0002?tab=repositories">Repositories</a> ·
 <a href="https://github.com/pulls?q=is%3Apr+author%3AAyushsingh0002+is%3Apublic">Pull requests</a>
 </p>
 
-<p align="center">I’m Ayush, a Computer Science student specializing in Data Science. I build Python tools for research, resume analysis, and financial data visualization.</p>
+<img src="profile.svg" width="100%" alt="Ayush Singh — Python Developer · AI and Data Science. Featured projects and open source journey." />
 
-## Featured projects
+<p align="center">
+<a href="https://github.com/Ayushsingh0002/Multi_Research_Agent">Multi Research Agent</a> ·
+<a href="https://github.com/Ayushsingh0002/Resume-Analyzer">Resume Analyzer</a> ·
+<a href="https://github.com/Ayushsingh0002/WealthVision-Pro">WealthVision Pro</a>
+</p>
 
-| Project | What it does |
+### Selected contributions
+
+| Merged pull request | Change |
 | --- | --- |
-| [**Multi Research Agent**](https://github.com/Ayushsingh0002/Multi_Research_Agent) | Five AI agents research a topic, verify findings, and write a report. |
-| [**Resume Analyzer**](https://github.com/Ayushsingh0002/Resume-Analyzer) | Compares a PDF resume with a job description to identify missing skills. |
-| [**WealthVision Pro**](https://github.com/Ayushsingh0002/WealthVision-Pro) | Tracks stocks and shows how market changes affect portfolio risk. |
-
-## Open source
+| [storyreel #39](https://github.com/z00mggwp/storyreel/pull/39) | Explain how to install missing YouTube upload dependencies |
+| [stigmer #4192](https://github.com/stigmer/stigmer/pull/4192) | Make the CLI port test independent of `lsof` |
+| [runthere #191](https://github.com/ApoorvSaxena0109/runthere/pull/191) | Add `--json` to `runthere tokens` |
 
 🟢 [Open pull requests](https://github.com/pulls?q=is%3Apr+author%3AAyushsingh0002+is%3Apublic+is%3Aopen) &nbsp; | &nbsp; 🟣 [Merged pull requests](https://github.com/pulls?q=is%3Apr+author%3AAyushsingh0002+is%3Apublic+is%3Amerged)
 
